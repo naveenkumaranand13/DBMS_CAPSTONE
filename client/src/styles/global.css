@@ -1684,6 +1684,8 @@ code,
 
 .nav-item.is-active {
   color: #23372c;
+  background: #efe8d8;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 
 .nav-pill {

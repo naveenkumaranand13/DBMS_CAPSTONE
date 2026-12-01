@@ -4,7 +4,6 @@ import { useDemo } from './data/DemoContext';
 import { Card } from './components/ui';
 import { LogoMark } from './components/Logo';
 import { Login } from './pages/Login';
-import Landing from './pages/Landing';
 import { AppShell } from './components/AppShell';
 import { Dashboard } from './pages/Dashboard';
 import { MyRoom } from './pages/student/MyRoom';
@@ -47,7 +46,7 @@ export function NotFound() {
           <span className="mono">{location.pathname}</span> does not match any room in the demo.
         </p>
         <div className="row" style={{ justifyContent: 'center', marginTop: 18, gap: 8 }}>
-          <Link className="btn btn-primary btn-sm" to={currentUser ? '/app' : '/'}>
+          <Link className="btn btn-primary btn-sm" to={currentUser ? '/app' : '/login'}>
             {currentUser ? 'Back to dashboard' : 'Back to sign in'}
           </Link>
         </div>
@@ -60,13 +59,13 @@ export function NotFound() {
 
 function Protected({ children }) {
   const { currentUser } = useDemo();
-  if (!currentUser) return <Navigate to="/" replace />;
+  if (!currentUser) return <Navigate to="/login" replace />;
   return children;
 }
 
 function RoleGate({ roles, children }) {
   const { currentUser } = useDemo();
-  if (!currentUser) return <Navigate to="/" replace />;
+  if (!currentUser) return <Navigate to="/login" replace />;
   if (!roles.includes(currentUser.role)) return <Navigate to="/app" replace />;
   return children;
 }
@@ -92,11 +91,7 @@ function RouteEffects() {
   const location = useLocation();
 
   useEffect(() => {
-    // Only reset scroll inside the /app shell — the landing manages its own
-    // scroll via Lenis and must not be interrupted
-    if (location.pathname.startsWith('/app')) {
-      window.scrollTo(0, 0);
-    }
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -116,7 +111,7 @@ export default function App() {
     <>
       <RouteEffects />
       <Routes>
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<Navigate to="/app" replace />} />
         <Route path="/login" element={<Login />} />
         <Route
           path="/app"

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { BedDouble, Pencil, RotateCcw, Trash2, Users } from 'lucide-react';
 import { Badge, IconButton } from './ui';
 
@@ -123,26 +123,24 @@ export function RoomGrid({ rooms, occupantsFor, myRoomId, myBed, onEdit, onDelet
       animate="show"
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }}
     >
-      <AnimatePresence initial={false}>
-        {rooms.map((room) => (
-          <motion.div
-            key={room.id}
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              show: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <RoomCard
-              room={room}
-              occupants={occupantsFor ? occupantsFor(room.id) : []}
-              myBed={room.id === myRoomId ? myBed : null}
-              onEdit={onEdit}
-              onDelete={onDelete}
-            />
-          </motion.div>
-        ))}
-      </AnimatePresence>
+      {rooms.map((room) => (
+        <motion.div
+          key={room.id}
+          variants={{
+            hidden: { opacity: 0, y: 12 },
+            show: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <RoomCard
+            room={room}
+            occupants={occupantsFor ? occupantsFor(room.id) : []}
+            myBed={room.id === myRoomId ? myBed : null}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        </motion.div>
+      ))}
     </motion.div>
   );
 }

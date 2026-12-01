@@ -574,7 +574,7 @@ const notifications = [
   },
 ];
 
-export const DATA_VERSION = 4;
+export const DATA_VERSION = 5;
 
 export function createDemoData() {
   // Clone so demo actions never mutate the seed arrays.
@@ -587,7 +587,7 @@ export function createDemoData() {
       roomChanges,
       complaints,
       notifications,
-      currentUserId: null,
+      currentUserId: 'u-warden',
       theme: 'light',
     })
   );

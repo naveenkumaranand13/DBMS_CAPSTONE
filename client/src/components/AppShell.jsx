@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeftRight,
   BedDouble,
@@ -101,13 +101,6 @@ function NavItem({ item, onNavigate }) {
       className={`nav-item ${active ? 'is-active' : ''}`}
       aria-current={active ? 'page' : undefined}
     >
-      {active ? (
-        <motion.span
-          layoutId="sidebar-active-pill"
-          className="nav-pill"
-          transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-        />
-      ) : null}
       <item.icon size={16} />
       <span>{item.label}</span>
       {item.badge ? <span className="nav-badge">{item.badge}</span> : null}
@@ -210,7 +203,7 @@ export function AppShell() {
               size={15}
               onClick={() => {
                 logout();
-                navigate('/');
+                navigate('/login');
               }}
             />
           </div>
@@ -264,34 +257,11 @@ export function AppShell() {
           </div>
         </header>
 
-        {/*
-          PAGE TRANSITION — why no mode="wait":
-          mode="wait" withholds mounting the incoming page until the outgoing
-          exit animation finishes (280 ms). If that animation is interrupted
-          or the browser skips a frame, the new page never mounts → blank screen.
-          Solution: drop mode="wait" so enter and exit run simultaneously
-          (crossfade). The incoming page mounts immediately; both animate
-          together. Content is always visible. Exit is opacity-only so it
-          never affects layout. Duration kept to 220ms so it feels snappy.
-        */}
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={location.pathname}
-            initial={reduced ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? {} : { opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              display: 'flex', flexDirection: 'column', flex: 1,
-              /* position absolute during crossfade prevents layout shift */
-              position: 'relative',
-            }}
-          >
-            <ErrorBoundary key={location.pathname}>
-              <Outlet />
-            </ErrorBoundary>
-          </motion.div>
-        </AnimatePresence>
+        <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+          <ErrorBoundary key={location.pathname}>
+            <Outlet />
+          </ErrorBoundary>
+        </div>
       </div>
 
       <Modal
